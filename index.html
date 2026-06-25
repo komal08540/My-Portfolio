@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komal Shah | Full Stack Developer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#060810;--bg2:#0b0f1e;--bg3:#111827;--bg4:#1a2235;
+  --accent:#3b82f6;--accent2:#60a5fa;--green:#22c55e;--purple:#8b5cf6;
+  --text:#f1f5f9;--muted:#94a3b8;--border:rgba(59,130,246,.15);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7;overflow-x:hidden;cursor:none;}
+a{text-decoration:none;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:linear-gradient(var(--accent),var(--purple));border-radius:2px;}
+
+/* CURSOR */
+#cursor{width:12px;height:12px;background:var(--accent2);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:difference;}
+#cursor-ring{width:36px;height:36px;border:1.5px solid rgba(96,165,250,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .1s ease;transition-delay:0s;}
+body:has(a:hover) #cursor,body:has(button:hover) #cursor{width:20px;height:20px;background:#fff;}
+body:has(a:hover) #cursor-ring,body:has(button:hover) #cursor-ring{width:50px;height:50px;border-color:rgba(96,165,250,.8);}
+
+/* CANVAS */
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:990;padding:14px 5%;}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;background:rgba(6,8,16,.8);backdrop-filter:blur(28px);border:1px solid var(--border);border-radius:14px;padding:12px 28px;transition:.3s;}
+.nav-logo{font-weight:900;font-size:1.1rem;letter-spacing:-.01em;}
+.nav-logo .k{background:linear-gradient(135deg,var(--accent2),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+nav ul{list-style:none;display:flex;gap:28px;}
+nav a{color:var(--muted);font-size:.84rem;font-weight:500;transition:.2s;position:relative;}
+nav a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--accent2);transition:.25s;border-radius:1px;}
+nav a:hover::after{width:100%;}
+nav a:hover{color:var(--text);}
+.nav-cta{background:linear-gradient(135deg,var(--accent),var(--purple));color:#fff!important;padding:9px 20px;border-radius:9px;font-weight:700!important;box-shadow:0 4px 20px rgba(59,130,246,.3);}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(59,130,246,.5);}
+.nav-cta::after{display:none!important;}
+.nav-resume{background:rgba(34,197,94,.08)!important;border:1px solid rgba(34,197,94,.3)!important;color:var(--green)!important;padding:9px 20px;border-radius:9px;font-weight:700!important;transition:.3s!important;}
+.nav-resume:hover{background:rgba(34,197,94,.18)!important;transform:translateY(-2px);}
+.nav-resume::after{display:none!important;}
+.btn-resume{border:1.5px solid rgba(34,197,94,.35);color:var(--green);background:rgba(34,197,94,.06);backdrop-filter:blur(8px);}
+.btn-resume:hover{border-color:var(--green);color:#fff;background:rgba(34,197,94,.2);transform:translateY(-3px);}
+
+/* CONTENT */
+.content{position:relative;z-index:1;}
+.section{padding:110px 5%;max-width:1160px;margin:auto;}
+
+/* LABEL */
+.label{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--accent2);margin-bottom:14px;}
+.label-dot{width:6px;height:6px;background:var(--accent2);border-radius:50%;animation:blink 2s infinite;}
+
+/* HEADINGS */
+h2.heading{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;color:var(--text);line-height:1.15;margin-bottom:12px;letter-spacing:-.02em;}
+.subhead{color:var(--muted);font-size:.97rem;max-width:560px;margin-bottom:52px;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.16,1,.3,1);}
+.reveal.on{opacity:1;transform:none;}
+.reveal-l{opacity:0;transform:translateX(-40px);transition:.8s cubic-bezier(.16,1,.3,1);}
+.reveal-l.on{opacity:1;transform:none;}
+.reveal-r{opacity:0;transform:translateX(40px);transition:.8s cubic-bezier(.16,1,.3,1);}
+.reveal-r.on{opacity:1;transform:none;}
+.d1{transition-delay:.1s!important;}
+.d2{transition-delay:.2s!important;}
+.d3{transition-delay:.3s!important;}
+.d4{transition-delay:.4s!important;}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;padding:0 5%;position:relative;overflow:hidden;}
+.hero-content{max-width:800px;position:relative;z-index:2;}
+.hero-available{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.3);border-radius:30px;padding:7px 18px;font-size:.78rem;color:var(--green);margin-bottom:30px;font-weight:600;animation:slideDown .8s ease both;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+.dot-pulse{width:8px;height:8px;background:var(--green);border-radius:50%;position:relative;}
+.dot-pulse::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--green);animation:ripple 1.8s infinite;}
+@keyframes ripple{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-headline{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:900;line-height:1.04;letter-spacing:-.03em;margin-bottom:24px;}
+.hero-headline .line{display:block;overflow:hidden;}
+.hero-headline .inner{display:block;animation:slideUp .9s cubic-bezier(.16,1,.3,1) both;}
+.inner.d1{animation-delay:.1s}.inner.d2{animation-delay:.2s}.inner.d3{animation-delay:.3s}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+.hl-blue{background:linear-gradient(90deg,var(--accent2),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hl-dim{color:var(--muted);}
+
+/* TYPING */
+.typing-wrap{font-size:clamp(1rem,2.5vw,1.3rem);color:var(--muted);margin-bottom:14px;font-weight:500;min-height:2em;}
+.typed-text{color:var(--accent2);}
+.cursor-blink{animation:cur .7s infinite;color:var(--accent2);}
+@keyframes cur{0%,100%{opacity:1}50%{opacity:0}}
+
+.hero-desc{color:var(--muted);font-size:.97rem;max-width:580px;margin-bottom:38px;line-height:1.85;animation:fadeUp 1s .5s ease both;}
+.hero-desc strong{color:var(--text);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px;animation:fadeUp 1s .6s ease both;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:11px;font-weight:700;font-size:.92rem;transition:.3s;cursor:none;position:relative;overflow:hidden;}
+.btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);opacity:0;transition:.3s;}
+.btn:hover::before{opacity:1;}
+.btn-blue{background:linear-gradient(135deg,var(--accent),var(--purple));color:#fff;box-shadow:0 4px 28px rgba(59,130,246,.35);}
+.btn-blue:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(59,130,246,.5);}
+.btn-ghost{border:1.5px solid rgba(96,165,250,.25);color:var(--muted);background:rgba(255,255,255,.02);backdrop-filter:blur(8px);}
+.btn-ghost:hover{border-color:var(--accent2);color:var(--text);transform:translateY(-3px);background:rgba(59,130,246,.07);}
+
+.hero-proof{display:flex;gap:44px;flex-wrap:wrap;animation:fadeUp 1s .7s ease both;}
+.proof-item{position:relative;}
+.proof-item::after{content:'';position:absolute;right:-22px;top:50%;transform:translateY(-50%);width:1px;height:40px;background:var(--border);}
+.proof-item:last-child::after{display:none;}
+.proof-num{font-size:2.2rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--text),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.proof-label{font-size:.72rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.07em;}
+
+/* FLOATING CARD */
+.hero-card{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:290px;animation:floatCard 6s ease-in-out infinite;z-index:2;}
+@keyframes floatCard{0%,100%{transform:translateY(-50%) rotate(-1deg)}50%{transform:translateY(-53%) rotate(1deg)}}
+@media(max-width:960px){.hero-card{display:none;}}
+.fcard{background:rgba(255,255,255,.03);border:1px solid rgba(96,165,250,.2);border-radius:20px;padding:24px;backdrop-filter:blur(24px);box-shadow:0 32px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);}
+.fcard-head{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.fcard-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff;}
+.fcard-name{font-size:.85rem;font-weight:700;}
+.fcard-role{font-size:.72rem;color:var(--muted);}
+.fcard-skill{margin-bottom:12px;}
+.fsk-label{display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:5px;}
+.fsk-label span:last-child{color:var(--accent2);}
+.fsk-bar{height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;}
+.fsk-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--purple));animation:fillBar 2s ease both;}
+@keyframes fillBar{from{width:0!important}to{}}
+.fcard-status{display:flex;align-items:center;gap:8px;background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.2);border-radius:8px;padding:8px 12px;margin-top:16px;font-size:.75rem;color:var(--green);}
+
+/* ── SERVICES ── */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.svc-card{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:32px;transition:.4s;position:relative;overflow:hidden;cursor:none;}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--purple));transform:scaleX(0);transition:.4s;transform-origin:left;}
+.svc-glow{position:absolute;width:200px;height:200px;border-radius:50%;opacity:0;transition:.4s;pointer-events:none;}
+.svc-card:hover .svc-glow{opacity:.07;}
+.svc-card:hover{border-color:rgba(59,130,246,.3);transform:translateY(-6px);box-shadow:0 24px 64px rgba(0,0,0,.4);}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;position:relative;z-index:1;}
+.svc-icon-1{background:rgba(59,130,246,.1);box-shadow:0 0 20px rgba(59,130,246,.1);}
+.svc-icon-2{background:rgba(139,92,246,.1);box-shadow:0 0 20px rgba(139,92,246,.1);}
+.svc-icon-3{background:rgba(34,197,94,.1);box-shadow:0 0 20px rgba(34,197,94,.1);}
+.svc-card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px;position:relative;z-index:1;}
+.svc-card p{color:var(--muted);font-size:.87rem;line-height:1.75;position:relative;z-index:1;}
+.svc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;position:relative;z-index:1;}
+.svc-tag{font-size:.71rem;color:var(--accent2);background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.2);padding:3px 10px;border-radius:5px;transition:.2s;}
+.svc-tag:hover{background:rgba(59,130,246,.15);}
+
+/* ── PROJECTS ── */
+.proj-list{display:flex;flex-direction:column;gap:24px;}
+.proj-item{background:var(--bg3);border:1px solid var(--border);border-radius:22px;padding:38px;display:grid;grid-template-columns:1fr 130px;gap:28px;align-items:start;transition:.4s;position:relative;overflow:hidden;cursor:none;}
+.proj-item::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(59,130,246,.05),transparent 60%);opacity:0;transition:.3s;}
+.proj-item:hover::after{opacity:1;}
+.proj-item:hover{border-color:rgba(59,130,246,.25);box-shadow:0 20px 60px rgba(0,0,0,.4);transform:translateY(-3px);}
+.proj-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.proj-num{font-size:.7rem;font-weight:800;color:var(--accent2);text-transform:uppercase;letter-spacing:.14em;background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.2);padding:3px 11px;border-radius:5px;}
+.proj-type{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.proj-item h3{font-size:1.3rem;font-weight:800;margin-bottom:10px;line-height:1.3;}
+.proj-problem{font-size:.72rem;color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px;display:flex;align-items:center;gap:6px;}
+.proj-problem::before{content:'';width:14px;height:1.5px;background:var(--accent2);}
+.proj-desc{color:var(--muted);font-size:.89rem;line-height:1.78;margin-bottom:18px;}
+.proj-result{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.2);border-radius:8px;padding:7px 14px;font-size:.79rem;color:var(--green);font-weight:600;margin-bottom:20px;}
+.proj-stack{display:flex;flex-wrap:wrap;gap:7px;}
+.stack-tag{font-size:.74rem;color:var(--muted);background:var(--bg4);border:1px solid rgba(255,255,255,.06);padding:4px 12px;border-radius:7px;transition:.2s;}
+.stack-tag:hover{color:var(--text);border-color:rgba(255,255,255,.15);}
+.proj-side{display:flex;flex-direction:column;gap:12px;align-items:center;}
+.proj-badge{background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.18);border-radius:14px;padding:16px;text-align:center;width:100%;transition:.3s;}
+.proj-badge:hover{border-color:rgba(59,130,246,.4);background:rgba(59,130,246,.1);}
+.proj-badge-num{font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--accent2),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1;}
+.proj-badge-label{font-size:.67rem;color:var(--muted);margin-top:4px;line-height:1.4;}
+
+/* ── EXPERIENCE ── */
+.exp-card{background:var(--bg3);border:1px solid var(--border);border-radius:22px;padding:44px;position:relative;overflow:hidden;}
+.exp-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--accent),var(--purple));}
+.exp-shine{position:absolute;top:-50%;right:-30%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.04),transparent 70%);}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:28px;}
+.exp-role{font-size:1.25rem;font-weight:800;}
+.exp-company{background:linear-gradient(90deg,var(--accent2),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:.92rem;margin-top:5px;font-weight:600;}
+.exp-date{background:rgba(59,130,246,.07);border:1px solid var(--border);border-radius:8px;padding:7px 16px;font-size:.8rem;color:var(--muted);}
+.exp-wins{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+@media(max-width:600px){.exp-wins{grid-template-columns:1fr 1fr;}}
+.win-card{background:var(--bg4);border:1px solid rgba(255,255,255,.04);border-radius:14px;padding:18px;transition:.3s;}
+.win-card:hover{border-color:rgba(59,130,246,.2);transform:translateY(-2px);}
+.win-num{font-size:1.7rem;font-weight:900;background:linear-gradient(135deg,var(--accent2),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.win-label{font-size:.76rem;color:var(--muted);margin-top:5px;line-height:1.5;}
+.exp-bullets{padding-left:0;list-style:none;}
+.exp-bullets li{color:var(--muted);font-size:.9rem;margin-bottom:10px;padding-left:20px;position:relative;}
+.exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--accent2);}
+.exp-bullets li strong{color:var(--text);}
+
+/* ── SKILLS ── */
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.skill-group{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:22px;transition:.3s;}
+.skill-group:hover{border-color:rgba(59,130,246,.25);transform:translateY(-3px);}
+.skill-group h4{font-size:.71rem;text-transform:uppercase;letter-spacing:.12em;color:var(--accent2);margin-bottom:14px;font-weight:700;}
+.skill-pills{display:flex;flex-wrap:wrap;gap:7px;}
+.pill{font-size:.77rem;color:var(--text);background:var(--bg4);border:1px solid rgba(255,255,255,.05);padding:5px 12px;border-radius:7px;transition:.25s;cursor:none;}
+.pill:hover{border-color:var(--accent2);color:var(--accent2);background:rgba(59,130,246,.07);transform:translateY(-2px);}
+
+/* ── TRUST ── */
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+.trust-card{background:var(--bg3);border:1px solid var(--border);border-radius:18px;padding:30px;text-align:center;transition:.35s;position:relative;overflow:hidden;}
+.trust-card:hover{border-color:rgba(59,130,246,.3);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.trust-icon{font-size:2.2rem;margin-bottom:14px;display:block;}
+.trust-card h3{font-size:1rem;font-weight:700;margin-bottom:9px;}
+.trust-card p{color:var(--muted);font-size:.85rem;line-height:1.7;}
+
+/* ── AI WIDGET ── */
+#ai-section{background:var(--bg);}
+.ai-box{background:var(--bg3);border:1px solid var(--border);border-radius:22px;padding:36px;max-width:760px;margin:0 auto;}
+.ai-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.ai-avatar{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.ai-title{font-size:1rem;font-weight:700;}
+.ai-sub{font-size:.78rem;color:var(--muted);}
+.ai-messages{min-height:160px;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;margin-bottom:20px;padding-right:4px;}
+.ai-messages::-webkit-scrollbar{width:3px;}
+.ai-msg{padding:12px 16px;border-radius:12px;font-size:.87rem;line-height:1.65;max-width:85%;animation:msgIn .3s ease both;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ai-msg.user{background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(139,92,246,.1));border:1px solid rgba(59,130,246,.2);align-self:flex-end;color:var(--text);}
+.ai-msg.bot{background:var(--bg4);border:1px solid rgba(255,255,255,.05);align-self:flex-start;color:var(--muted);}
+.ai-msg.bot strong{color:var(--text);}
+.ai-typing{display:none;align-items:center;gap:5px;padding:10px 16px;background:var(--bg4);border-radius:10px;align-self:flex-start;border:1px solid rgba(255,255,255,.05);}
+.ai-typing.show{display:flex;}
+.ai-typing span{width:6px;height:6px;background:var(--accent2);border-radius:50%;animation:bounce .9s infinite;}
+.ai-typing span:nth-child(2){animation-delay:.15s;}
+.ai-typing span:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.ai-input-row{display:flex;gap:10px;}
+.ai-input{flex:1;background:var(--bg4);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:12px 16px;color:var(--text);font-size:.88rem;outline:none;transition:.2s;font-family:inherit;}
+.ai-input:focus{border-color:rgba(59,130,246,.4);background:rgba(59,130,246,.04);}
+.ai-input::placeholder{color:var(--muted);}
+.ai-send{background:linear-gradient(135deg,var(--accent),var(--purple));color:#fff;border:none;border-radius:11px;padding:12px 18px;font-size:.88rem;font-weight:600;cursor:none;transition:.3s;}
+.ai-send:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,130,246,.35);}
+.ai-hints{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;}
+.ai-hint{font-size:.74rem;color:var(--muted);background:var(--bg4);border:1px solid rgba(255,255,255,.06);padding:5px 12px;border-radius:6px;cursor:none;transition:.2s;}
+.ai-hint:hover{border-color:var(--accent2);color:var(--accent2);}
+
+/* ── CTA ── */
+#cta{background:var(--bg);}
+.cta-box{background:linear-gradient(135deg,rgba(59,130,246,.07),rgba(139,92,246,.05));border:1px solid rgba(59,130,246,.2);border-radius:28px;padding:80px 48px;text-align:center;position:relative;overflow:hidden;}
+.cta-ring{position:absolute;border-radius:50%;border:1px solid rgba(59,130,246,.08);animation:expand 4s linear infinite;}
+.cta-ring:nth-child(1){width:300px;height:300px;top:50%;left:50%;transform:translate(-50%,-50%);}
+.cta-ring:nth-child(2){width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:1.3s;}
+.cta-ring:nth-child(3){width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:2.6s;}
+@keyframes expand{0%{opacity:.6;transform:translate(-50%,-50%) scale(.8)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
+.cta-box h2{font-size:clamp(1.9rem,4vw,3.2rem);font-weight:900;margin-bottom:16px;position:relative;}
+.cta-box p{color:var(--muted);font-size:.97rem;max-width:480px;margin:0 auto 36px;position:relative;}
+.cta-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px;}
+.cta-link{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.86rem;padding:11px 20px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.02);transition:.25s;}
+.cta-link:hover{border-color:var(--accent2);color:var(--text);transform:translateY(-2px);}
+
+footer{text-align:center;padding:30px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);position:relative;z-index:1;}
+
+/* ── RESUME SECTION ── */
+#resume-section{background:var(--bg2);position:relative;z-index:1;}
+.resume-section-inner{padding:110px 5%;max-width:1160px;margin:auto;}
+.resume-viewer-wrap{margin-top:0;}
+.resume-toolbar{display:flex;align-items:center;justify-content:space-between;background:rgba(11,15,30,.9);border:1px solid var(--border);border-bottom:none;border-radius:16px 16px 0 0;padding:14px 24px;backdrop-filter:blur(20px);}
+.rtb-left{display:flex;align-items:center;gap:12px;}
+.rtb-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--purple));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.rtb-name{font-size:.9rem;font-weight:700;color:var(--text);}
+.rtb-meta{font-size:.72rem;color:var(--muted);}
+.rtb-actions{display:flex;gap:10px;}
+.rtb-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border-radius:9px;font-size:.8rem;font-weight:700;cursor:none;border:none;transition:.25s;text-decoration:none;}
+.rtb-btn-dl{background:linear-gradient(135deg,var(--accent),var(--purple));color:#fff;box-shadow:0 4px 16px rgba(59,130,246,.3);}
+.rtb-btn-dl:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,130,246,.5);}
+.rtb-btn-print{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid rgba(255,255,255,.1);}
+.rtb-btn-print:hover{color:var(--text);border-color:rgba(96,165,250,.4);}
+
+/* A4 RESUME PAGE */
+.resume-page-wrap{background:rgba(255,255,255,.98);border:1px solid rgba(255,255,255,.1);border-radius:0 0 16px 16px;padding:52px 56px 48px;position:relative;overflow:hidden;}
+.resume-page-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--purple));}
+
+/* Inside resume — light theme */
+.rv{color:#1e293b;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;line-height:1.6;}
+.rv-header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:1.5px solid #e2e8f0;margin-bottom:22px;}
+.rv-name{font-size:26px;font-weight:800;letter-spacing:-.03em;color:#0f172a;line-height:1.1;}
+.rv-contacts{display:flex;flex-direction:column;gap:4px;align-items:flex-end;}
+.rv-contacts a,.rv-contacts span{font-size:11.5px;color:#475569;text-decoration:none;display:flex;align-items:center;gap:5px;}
+.rv-contacts a:hover{color:#3b82f6;}
+.rv-ci{font-size:11px;color:#94a3b8;}
+
+.rv-sec{margin-bottom:18px;}
+.rv-sec-hd{display:flex;align-items:center;gap:8px;margin-bottom:11px;}
+.rv-sec-hd h3{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:#3b82f6;white-space:nowrap;}
+.rv-sec-hd-ico{width:17px;height:17px;background:#eff6ff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;}
+.rv-sec-hd-line{flex:1;height:1px;background:#e2e8f0;}
+
+.rv-summary{font-size:12.5px;color:#475569;line-height:1.75;}
+.rv-summary strong{color:#1e293b;}
+
+.rv-edu-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.rv-edu-deg{font-weight:700;font-size:13px;color:#0f172a;}
+.rv-edu-date{font-size:11px;color:#94a3b8;font-weight:500;white-space:nowrap;}
+.rv-edu-school{font-size:11.5px;color:#475569;margin-top:2px;}
+
+.rv-int-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px;}
+.rv-int-role{font-weight:700;font-size:13px;color:#0f172a;}
+.rv-int-badge{background:#eff6ff;border:1px solid #bfdbfe;border-radius:5px;padding:2px 9px;font-size:10.5px;color:#2563eb;font-weight:600;white-space:nowrap;}
+.rv-int-company{font-size:11.5px;color:#3b82f6;font-weight:600;margin-bottom:4px;}
+.rv-int-hls{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 8px;}
+.rv-int-hl{display:inline-flex;align-items:center;gap:4px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:4px;padding:2px 8px;font-size:10px;color:#15803d;font-weight:600;}
+.rv-list{padding-left:0;list-style:none;}
+.rv-list li{font-size:12px;color:#475569;margin-bottom:4px;position:relative;padding-left:14px;}
+.rv-list li::before{content:'▸';position:absolute;left:0;color:#3b82f6;font-size:9px;top:2px;}
+.rv-list li strong{color:#1e293b;}
+
+.rv-proj{margin-bottom:10px;padding:11px 13px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;border-left:3px solid #3b82f6;}
+.rv-proj-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px;}
+.rv-proj-name{font-weight:700;font-size:12.5px;color:#0f172a;}
+.rv-proj-tech{font-size:10px;color:#94a3b8;font-style:italic;}
+.rv-proj-list{padding-left:0;list-style:none;}
+.rv-proj-list li{font-size:11.5px;color:#475569;margin-bottom:2px;position:relative;padding-left:12px;}
+.rv-proj-list li::before{content:'•';position:absolute;left:0;color:#6366f1;}
+
+.rv-skills-tbl{width:100%;border-collapse:collapse;}
+.rv-skills-tbl td{padding:4px 0;vertical-align:top;font-size:12px;border-bottom:1px solid #f1f5f9;}
+.rv-skills-tbl tr:last-child td{border-bottom:none;}
+.rv-skills-tbl td:first-child{width:160px;font-weight:700;color:#374151;font-size:11.5px;padding-right:12px;}
+.rv-skills-tbl td:last-child{color:#475569;}
+
+.rv-bottom-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:4px;}
+
+.rv-footer{padding-top:12px;border-top:1px solid #f1f5f9;display:flex;justify-content:space-between;margin-top:20px;}
+.rv-footer span{font-size:10px;color:#cbd5e1;}
+
+/* ── RESUME MODAL (for "View" popup on smaller screens / alternate) ── */
+.resume-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9990;backdrop-filter:blur(8px);align-items:center;justify-content:center;}
+.resume-modal-overlay.open{display:flex;}
+.resume-modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:90vw;max-width:880px;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 120px rgba(0,0,0,.8);}
+.resume-modal-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.resume-modal-title{font-weight:700;font-size:.92rem;}
+.resume-modal-actions{display:flex;gap:10px;align-items:center;}
+.modal-close{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--muted);border-radius:8px;padding:7px 14px;font-size:.8rem;cursor:none;transition:.2s;}
+.modal-close:hover{color:var(--text);border-color:rgba(255,255,255,.3);}
+.resume-modal-body{overflow-y:auto;padding:32px 40px 40px;flex:1;}
+.resume-modal-body::-webkit-scrollbar{width:3px;}
+.resume-modal-body::-webkit-scrollbar-thumb{background:linear-gradient(var(--accent),var(--purple));border-radius:2px;}
+
+@media(max-width:700px){
+  nav ul{display:none;}
+  .proj-item{grid-template-columns:1fr;}
+  .proj-side{flex-direction:row;}
+  .cta-box{padding:48px 24px;}
+  .exp-wins{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+
+<div class="content">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><span class="k">K</span>omal Shah</div>
+    <ul>
+      <li><a href="#services">What I Do</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#ai-section">Ask AI</a></li>
+      <li><a href="#resume-section" class="nav-resume">📄 My Resume</a></li>
+      <li><a href="#cta" class="nav-cta">Hire Me →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-content">
+    <div class="hero-available"><span class="dot-pulse"></span> Available for Full-Time Roles</div>
+    <h1 class="hero-headline">
+      <span class="line"><span class="inner d1">I build full-stack</span></span>
+      <span class="line"><span class="inner d2 hl-blue">apps that scale,</span></span>
+      <span class="line"><span class="inner d3 hl-dim">perform & ship.</span></span>
+    </h1>
+    <div class="typing-wrap">I specialize in → <span class="typed-text" id="typed"></span><span class="cursor-blink">|</span></div>
+    <p class="hero-desc">
+      Hi, I'm <strong>Komal Shah</strong> — a Full Stack Developer with real experience at <strong>Tata Power</strong> building REST APIs, microservices, and cloud-deployed systems. I reduced production latency by <strong>25%</strong> and I'm ready to do the same for your team.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-blue">🚀 See My Work</a>
+      <a href="#resume-section" class="btn btn-resume">📄 View Resume</a>
+      <a href="#" class="btn btn-ghost" onclick="downloadResume();return false;">⬇️ Download CV</a>
+      <a href="https://github.com/komal08540" target="_blank" class="btn btn-ghost">🐙 GitHub</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-item"><div class="proof-num" data-count="25">0</div><div class="proof-label">% Latency Reduced @ Tata Power</div></div>
+      <div class="proof-item"><div class="proof-num" data-count="4">0</div><div class="proof-label">Full-Stack Projects</div></div>
+      <div class="proof-item"><div class="proof-num" data-count="10">0</div><div class="proof-label">Technologies</div></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="fcard">
+      <div class="fcard-head">
+        <div class="fcard-avatar">KS</div>
+        <div><div class="fcard-name">Komal Shah</div><div class="fcard-role">Full Stack Developer</div></div>
+      </div>
+      <div class="fcard-skill"><div class="fsk-label"><span>Python / AI & ML</span><span>88%</span></div><div class="fsk-bar"><div class="fsk-fill" style="width:88%"></div></div></div>
+      <div class="fcard-skill"><div class="fsk-label"><span>React / Node.js</span><span>82%</span></div><div class="fsk-bar"><div class="fsk-fill" style="width:82%"></div></div></div>
+      <div class="fcard-skill"><div class="fsk-label"><span>Java / Backend</span><span>84%</span></div><div class="fsk-bar"><div class="fsk-fill" style="width:84%"></div></div></div>
+      <div class="fcard-skill"><div class="fsk-label"><span>AWS / DevOps</span><span>76%</span></div><div class="fsk-bar"><div class="fsk-fill" style="width:76%"></div></div></div>
+      <div class="fcard-status">🟢 Open to full-time opportunities</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT I DO -->
+<div id="services"><div class="section">
+  <div class="label reveal"><span class="label-dot"></span>What I Bring</div>
+  <h2 class="heading reveal">Three things I do really well.</h2>
+  <p class="subhead reveal">Frontend to backend to cloud — I think and build end-to-end so you don't have to stitch things together.</p>
+  <div class="services-grid">
+    <div class="svc-card reveal d1">
+      <div class="svc-glow" style="background:radial-gradient(circle,#3b82f6,transparent);top:-50px;left:-50px;"></div>
+      <div class="svc-icon svc-icon-1">🖥️</div>
+      <h3>Frontend Development</h3>
+      <p>Responsive, fast, and intuitive UIs users love. Clean code, clean design — accessible on every device.</p>
+      <div class="svc-tags"><span class="svc-tag">ReactJS</span><span class="svc-tag">HTML</span><span class="svc-tag">CSS</span><span class="svc-tag">JavaScript</span></div>
+    </div>
+    <div class="svc-card reveal d2">
+      <div class="svc-glow" style="background:radial-gradient(circle,#8b5cf6,transparent);top:-50px;left:-50px;"></div>
+      <div class="svc-icon svc-icon-2">⚙️</div>
+      <h3>Backend & API Development</h3>
+      <p>Secure REST APIs, microservices, and optimized databases that handle real load — proven at production level.</p>
+      <div class="svc-tags"><span class="svc-tag">Node.js</span><span class="svc-tag">Java</span><span class="svc-tag">Python</span><span class="svc-tag">SQL</span><span class="svc-tag">MongoDB</span></div>
+    </div>
+    <div class="svc-card reveal d3">
+      <div class="svc-glow" style="background:radial-gradient(circle,#22c55e,transparent);top:-50px;left:-50px;"></div>
+      <div class="svc-icon svc-icon-3">🤖</div>
+      <h3>AI/ML Integration</h3>
+      <p>I build and ship ML models into real apps — sentiment analysis, image classification, NLP pipelines that work in production.</p>
+      <div class="svc-tags"><span class="svc-tag">TensorFlow</span><span class="svc-tag">Keras</span><span class="svc-tag">NLP</span><span class="svc-tag">OpenCV</span></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- PROJECTS -->
+<div id="projects"><div class="section">
+  <div class="label reveal"><span class="label-dot"></span>Case Studies</div>
+  <h2 class="heading reveal">Projects that prove the point.</h2>
+  <p class="subhead reveal">Real problems. Real solutions. Real results.</p>
+  <div class="proj-list">
+
+    <div class="proj-item reveal">
+      <div>
+        <div class="proj-meta"><span class="proj-num">Project 01</span><span class="proj-type">· Full Stack Application</span></div>
+        <h3>Restaurant Management System</h3>
+        <div class="proj-problem">The Problem</div>
+        <p class="proj-desc">Restaurants needed a single platform for online ordering, secure payments, and admin controls without breaking under traffic. I built a full-stack solution with role-based access and modular architecture designed to scale.</p>
+        <div class="proj-result">✅ End-to-end ordering + admin system fully deployed</div>
+        <div class="proj-stack"><span class="stack-tag">PHP</span><span class="stack-tag">Python</span><span class="stack-tag">MySQL</span><span class="stack-tag">JavaScript</span><span class="stack-tag">REST APIs</span><span class="stack-tag">Role-Based Auth</span></div>
+      </div>
+      <div class="proj-side">
+        <div class="proj-badge"><div class="proj-badge-num">4</div><div class="proj-badge-label">Core Modules Built</div></div>
+      </div>
+    </div>
+
+    <div class="proj-item reveal">
+      <div>
+        <div class="proj-meta"><span class="proj-num">Project 02</span><span class="proj-type">· Deep Learning / AI</span></div>
+        <h3>Image Classification System</h3>
+        <div class="proj-problem">The Problem</div>
+        <p class="proj-desc">Manual food image categorization was slowing down restaurant operations. I trained a CNN model that classifies food images at high accuracy and integrated it directly into live restaurant workflows.</p>
+        <div class="proj-result">✅ CNN model integrated into production restaurant system</div>
+        <div class="proj-stack"><span class="stack-tag">Python</span><span class="stack-tag">TensorFlow</span><span class="stack-tag">Keras</span><span class="stack-tag">OpenCV</span><span class="stack-tag">CNN</span></div>
+      </div>
+      <div class="proj-side">
+        <div class="proj-badge"><div class="proj-badge-num">CNN</div><div class="proj-badge-label">Deep Learning Architecture</div></div>
+      </div>
+    </div>
+
+    <div class="proj-item reveal">
+      <div>
+        <div class="proj-meta"><span class="proj-num">Project 03</span><span class="proj-type">· NLP / Data Science</span></div>
+        <h3>Sentiment Analysis Tool</h3>
+        <div class="proj-problem">The Problem</div>
+        <p class="proj-desc">Businesses couldn't quickly extract insights from thousands of customer reviews. I built an NLP pipeline that classifies sentiment in real-time and visualizes trends in dashboards business teams can actually use.</p>
+        <div class="proj-result">✅ Real-time sentiment dashboard enabling faster decisions</div>
+        <div class="proj-stack"><span class="stack-tag">Python</span><span class="stack-tag">NLP</span><span class="stack-tag">Pandas</span><span class="stack-tag">Matplotlib</span></div>
+      </div>
+      <div class="proj-side">
+        <div class="proj-badge"><div class="proj-badge-num">3</div><div class="proj-badge-label">Sentiment Classes</div></div>
+      </div>
+    </div>
+
+    <div class="proj-item reveal">
+      <div>
+        <div class="proj-meta"><span class="proj-num">Project 04</span><span class="proj-type">· Frontend / React</span></div>
+        <h3>Food Ordering Website</h3>
+        <div class="proj-problem">The Problem</div>
+        <p class="proj-desc">Users were abandoning cluttered ordering flows on mobile. I rebuilt the frontend in ReactJS applying UI/UX best practices to deliver a smooth, responsive experience across all devices.</p>
+        <div class="proj-result">✅ Fully responsive UI with seamless ordering experience</div>
+        <div class="proj-stack"><span class="stack-tag">ReactJS</span><span class="stack-tag">HTML</span><span class="stack-tag">CSS</span><span class="stack-tag">UI/UX</span></div>
+      </div>
+      <div class="proj-side">
+        <div class="proj-badge"><div class="proj-badge-num">100%</div><div class="proj-badge-label">Responsive Design</div></div>
+      </div>
+    </div>
+
+  </div>
+</div></div>
+
+<!-- EXPERIENCE -->
+<div id="experience"><div class="section">
+  <div class="label reveal"><span class="label-dot"></span>Real World Experience</div>
+  <h2 class="heading reveal">I've shipped production code at a real company.</h2>
+  <p class="subhead reveal">Not just side projects — real code, real users, real impact.</p>
+  <div class="exp-card reveal">
+    <div class="exp-shine"></div>
+    <div class="exp-header">
+      <div>
+        <div class="exp-role">Software Engineering Intern — Full Stack</div>
+        <div class="exp-company">Tata Power Ajmer Distribution Limited · Ajmer, India</div>
+      </div>
+      <div class="exp-date">📅 Oct 2024 – Dec 2024</div>
+    </div>
+    <div class="exp-wins">
+      <div class="win-card"><div class="win-num">25%</div><div class="win-label">Latency cut via SQL query optimization</div></div>
+      <div class="win-card"><div class="win-num">APIs</div><div class="win-label">REST APIs & microservices deployed to production</div></div>
+      <div class="win-card"><div class="win-num">AWS</div><div class="win-label">Cloud deployment + CI/CD pipelines shipped</div></div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Designed and deployed <strong>REST APIs and microservices</strong> that streamlined internal workflows.</li>
+      <li>Implemented <strong>secure authentication</strong> and optimized SQL queries — cutting latency by 25%.</li>
+      <li>Worked in <strong>agile sprints</strong>, code reviews, and GitHub-based version control.</li>
+      <li>Deployed to <strong>AWS with CI/CD pipelines</strong> — real cloud ops experience.</li>
+    </ul>
+  </div>
+</div></div>
+
+<!-- SKILLS -->
+<div id="skills"><div class="section">
+  <div class="label reveal"><span class="label-dot"></span>Tech Stack</div>
+  <h2 class="heading reveal">Tools I work with confidently.</h2>
+  <p class="subhead reveal">Technologies I've used in real projects and production — not just on a resume.</p>
+  <div class="skills-wrap reveal">
+    <div class="skill-group"><h4>Languages</h4><div class="skill-pills"><span class="pill">Python</span><span class="pill">Java</span><span class="pill">JavaScript</span><span class="pill">C</span><span class="pill">C#</span></div></div>
+    <div class="skill-group"><h4>Frontend</h4><div class="skill-pills"><span class="pill">ReactJS</span><span class="pill">HTML</span><span class="pill">CSS</span></div></div>
+    <div class="skill-group"><h4>Backend</h4><div class="skill-pills"><span class="pill">Node.js</span><span class="pill">PHP</span><span class="pill">REST APIs</span><span class="pill">Microservices</span></div></div>
+    <div class="skill-group"><h4>Databases</h4><div class="skill-pills"><span class="pill">MySQL</span><span class="pill">SQL</span><span class="pill">MongoDB</span></div></div>
+    <div class="skill-group"><h4>Cloud & DevOps</h4><div class="skill-pills"><span class="pill">AWS</span><span class="pill">Azure</span><span class="pill">Docker</span><span class="pill">Kubernetes</span><span class="pill">CI/CD</span></div></div>
+    <div class="skill-group"><h4>AI / ML</h4><div class="skill-pills"><span class="pill">TensorFlow</span><span class="pill">Keras</span><span class="pill">OpenCV</span><span class="pill">Pandas</span><span class="pill">NumPy</span><span class="pill">NLP</span></div></div>
+  </div>
+</div></div>
+
+<!-- WHY HIRE ME -->
+<div id="trust"><div class="section">
+  <div class="label reveal"><span class="label-dot"></span>Why Hire Me</div>
+  <h2 class="heading reveal">What makes me different.</h2>
+  <p class="subhead reveal">Beyond the tech stack — here's what you actually get when you hire me.</p>
+  <div class="trust-grid">
+    <div class="trust-card reveal d1"><span class="trust-icon">🎯</span><h3>End-to-End Thinking</h3><p>I understand how frontend, backend, and cloud connect. I build with the full picture in mind, not just my part.</p></div>
+    <div class="trust-card reveal d2"><span class="trust-icon">📉</span><h3>I Optimize, Not Just Ship</h3><p>At Tata Power I cut latency by 25%. I care about performance, security, and maintainability — not just delivery.</p></div>
+    <div class="trust-card reveal d3"><span class="trust-icon">🤝</span><h3>I Work Well in Teams</h3><p>Agile sprints, code reviews, Git workflows — I know how real engineering teams operate and I contribute from day one.</p></div>
+    <div class="trust-card reveal d4"><span class="trust-icon">📦</span><h3>I Ship Real Things</h3><p>Every project is a working, deployed application solving a real problem — not a tutorial copy or a demo that never ran.</p></div>
+  </div>
+</div></div>
+
+<!-- AI ASSISTANT -->
+<div id="ai-section"><div class="section">
+  <div class="label reveal"><span class="label-dot"></span>Powered by AI</div>
+  <h2 class="heading reveal">Ask me anything — literally.</h2>
+  <p class="subhead reveal">Have a question about my skills, experience, or availability? My AI assistant knows everything about me.</p>
+  <div class="ai-box reveal">
+    <div class="ai-header">
+      <div class="ai-avatar">🤖</div>
+      <div><div class="ai-title">Komal's AI Assistant</div><div class="ai-sub">Ask me anything about Komal's work, skills, or experience</div></div>
+    </div>
+    <div class="ai-hints">
+      <span class="ai-hint" onclick="askHint(this)">What's your strongest skill?</span>
+      <span class="ai-hint" onclick="askHint(this)">Are you available to hire?</span>
+      <span class="ai-hint" onclick="askHint(this)">Tell me about your AI projects</span>
+      <span class="ai-hint" onclick="askHint(this)">What cloud experience do you have?</span>
+    </div>
+    <div class="ai-messages" id="ai-msgs">
+      <div class="ai-msg bot">👋 Hi! I'm Komal's AI assistant. Ask me anything about her skills, projects, experience, or availability — I'll give you honest answers!</div>
+    </div>
+    <div class="ai-typing" id="ai-typing"><span></span><span></span><span></span></div>
+    <div class="ai-input-row">
+      <input class="ai-input" id="ai-input" placeholder="Ask about Komal's experience, skills, projects..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+      <button class="ai-send" onclick="sendMsg()">Send →</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- CTA -->
+<div id="cta"><div class="section">
+  <div class="cta-box reveal">
+    <div class="cta-ring"></div><div class="cta-ring"></div><div class="cta-ring"></div>
+    <div class="label" style="justify-content:center;"><span class="label-dot"></span>Let's Work Together</div>
+    <h2>Ready to hire a developer<br>who actually delivers?</h2>
+    <p>I'm actively looking for full-stack developer roles. If you're building something great and need someone who owns the entire stack — let's talk today.</p>
+    <a href="mailto:komalshah7696@gmail.com" class="btn btn-blue" style="margin:0 auto 0;display:inline-flex;">📬 Email Me Directly</a>
+    <div class="cta-links">
+      <a href="tel:+919509647696" class="cta-link">📞 +91 9509647696</a>
+      <a href="https://github.com/komal08540" target="_blank" class="cta-link">🐙 github.com/komal08540</a>
+      <a href="mailto:komalshah7696@gmail.com" class="cta-link">✉️ komalshah7696@gmail.com</a>
+    </div>
+  </div>
+</div></div>
+
+<footer>© 2025 Komal Shah · Full Stack Developer · Built to impress, designed to hire.</footer>
+
+<!-- ── INLINE RESUME SECTION ── -->
+<div id="resume-section">
+<div class="resume-section-inner">
+  <div class="label reveal"><span class="label-dot"></span>Resume</div>
+  <h2 class="heading reveal">My Resume — right here.</h2>
+  <p class="subhead reveal">Read it directly or download a copy. No waiting, no redirects.</p>
+
+  <div class="resume-viewer-wrap reveal">
+    <!-- TOOLBAR -->
+    <div class="resume-toolbar">
+      <div class="rtb-left">
+        <div class="rtb-icon">📄</div>
+        <div>
+          <div class="rtb-name">Komal Shah — Resume</div>
+          <div class="rtb-meta">Software Engineer · Full Stack Developer · 1 page</div>
+        </div>
+      </div>
+      <div class="rtb-actions">
+        <button class="rtb-btn rtb-btn-print" onclick="printResume()">🖨️ Print / Save PDF</button>
+        <button class="rtb-btn rtb-btn-dl" onclick="downloadResume()">⬇️ Download</button>
+      </div>
+    </div>
+
+    <!-- A4 PAGE -->
+    <div class="resume-page-wrap" id="resume-page">
+    <div class="rv">
+
+      <!-- HEADER -->
+      <div class="rv-header">
+        <div><div class="rv-name">Komal Shah</div></div>
+        <div class="rv-contacts">
+          <a href="tel:+919509647696"><span class="rv-ci">📞</span>+91 9509647696</a>
+          <a href="mailto:komalshah7696@gmail.com"><span class="rv-ci">✉️</span>komalshah7696@gmail.com</a>
+          <a href="https://linkedin.com/in/komal-shah" target="_blank"><span class="rv-ci">🔗</span>LinkedIn</a>
+          <a href="https://github.com/komal08540" target="_blank"><span class="rv-ci">🐙</span>GitHub</a>
+        </div>
+      </div>
+
+      <!-- PROFESSIONAL SUMMARY -->
+      <div class="rv-sec">
+        <div class="rv-sec-hd"><div class="rv-sec-hd-ico">👤</div><h3>Professional Summary</h3><div class="rv-sec-hd-line"></div></div>
+        <p class="rv-summary">Software Engineer skilled in <strong>Java, Python, Node.js,</strong> and <strong>REST API development</strong> with experience in building scalable applications using system design principles, microservices architecture, and cloud platforms such as <strong>AWS</strong> and <strong>Azure</strong>. Strong in data structures, algorithms, AI/ML integration, and full-stack development within agile environments.</p>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="rv-sec">
+        <div class="rv-sec-hd"><div class="rv-sec-hd-ico">🎓</div><h3>Education</h3><div class="rv-sec-hd-line"></div></div>
+        <div class="rv-edu-row">
+          <div>
+            <div class="rv-edu-deg">Bachelor of Computer Applications (BCA)</div>
+            <div class="rv-edu-school">Maharshi Dayanand Saraswati University, Ajmer</div>
+          </div>
+          <div class="rv-edu-date">July 2023 – April 2025</div>
+        </div>
+      </div>
+
+      <!-- INTERNSHIP -->
+      <div class="rv-sec">
+        <div class="rv-sec-hd"><div class="rv-sec-hd-ico">💼</div><h3>Internship Experience</h3><div class="rv-sec-hd-line"></div></div>
+        <div class="rv-int-hd">
+          <div class="rv-int-role">Software Engineering Intern – Full Stack Development</div>
+          <div class="rv-int-badge">Oct 2024 – Dec 2024</div>
+        </div>
+        <div class="rv-int-company">Tata Power Ajmer Distribution Limited – Ajmer, India</div>
+        <div class="rv-int-hls">
+          <span class="rv-int-hl">✅ 25% Latency Reduced</span>
+          <span class="rv-int-hl">☁️ AWS &amp; CI/CD</span>
+          <span class="rv-int-hl">🔐 Secure Auth</span>
+          <span class="rv-int-hl">⚡ Agile Sprints</span>
+        </div>
+        <ul class="rv-list">
+          <li>Designed and deployed <strong>REST APIs and microservices</strong> to streamline internal workflows.</li>
+          <li>Implemented <strong>secure authentication mechanisms</strong> and optimized SQL queries, reducing system latency by <strong>25%</strong>.</li>
+          <li>Collaborated in <strong>agile development sprints</strong>, participating in code reviews and version control using GitHub.</li>
+          <li>Gained hands-on exposure to <strong>cloud deployment using AWS</strong> and CI/CD pipelines.</li>
+        </ul>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="rv-sec">
+        <div class="rv-sec-hd"><div class="rv-sec-hd-ico">🚀</div><h3>Projects</h3><div class="rv-sec-hd-line"></div></div>
+
+        <div class="rv-proj">
+          <div class="rv-proj-top"><div class="rv-proj-name">Sentiment Analysis Tool</div><div class="rv-proj-tech">Python · Pandas · Matplotlib · NLP</div></div>
+          <ul class="rv-proj-list">
+            <li>Developed a sentiment analysis model to classify customer reviews as positive, negative, or neutral.</li>
+            <li>Visualized sentiment trends using dashboards for business insights.</li>
+            <li>Enabled real-time analysis of customer feedback for improved decision-making.</li>
+          </ul>
+        </div>
+
+        <div class="rv-proj">
+          <div class="rv-proj-top"><div class="rv-proj-name">Image Classification System</div><div class="rv-proj-tech">Python · TensorFlow/Keras · OpenCV</div></div>
+          <ul class="rv-proj-list">
+            <li>Built a deep learning-based image classification model to categorize food images.</li>
+            <li>Achieved high classification accuracy using CNN architectures.</li>
+            <li>Integrated the model with a restaurant management system for automated menu tagging.</li>
+          </ul>
+        </div>
+
+        <div class="rv-proj">
+          <div class="rv-proj-top"><div class="rv-proj-name">Restaurant Management System</div><div class="rv-proj-tech">PHP · Python · MySQL · JavaScript</div></div>
+          <ul class="rv-proj-list">
+            <li>Developed a scalable full-stack application supporting online food ordering and secure payments.</li>
+            <li>Implemented role-based authentication and admin dashboard functionality.</li>
+            <li>Applied modular design principles for maintainability and extensibility.</li>
+          </ul>
+        </div>
+
+        <div class="rv-proj">
+          <div class="rv-proj-top"><div class="rv-proj-name">Front-End Food Ordering Website</div><div class="rv-proj-tech">ReactJS · HTML · CSS</div></div>
+          <ul class="rv-proj-list">
+            <li>Designed a responsive user interface with intuitive navigation.</li>
+            <li>Applied UI/UX best practices to enhance user experience across devices.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TECHNICAL SKILLS -->
+      <div class="rv-sec">
+        <div class="rv-sec-hd"><div class="rv-sec-hd-ico">🛠️</div><h3>Technical Skills</h3><div class="rv-sec-hd-line"></div></div>
+        <table class="rv-skills-tbl">
+          <tr><td>Programming Languages</td><td>Python, Core Java, C, C#, JavaScript</td></tr>
+          <tr><td>Web Development</td><td>HTML, CSS, ReactJS, Node.js</td></tr>
+          <tr><td>Databases</td><td>SQL, MongoDB</td></tr>
+          <tr><td>Cloud &amp; DevOps</td><td>AWS, Azure, CI/CD, Docker, Kubernetes</td></tr>
+          <tr><td>Libraries &amp; Frameworks</td><td>Pandas, NumPy, Matplotlib, TensorFlow, Keras, OpenCV</td></tr>
+          <tr><td>Core Computer Science</td><td>Data Structures, Algorithms, Object-Oriented Programming, System Design</td></tr>
+          <tr><td>Tools</td><td>GitHub, MS Excel, PowerPoint, Word</td></tr>
+        </table>
+      </div>
+
+      <!-- LANGUAGES + HOBBIES -->
+      <div class="rv-bottom-row">
+        <div class="rv-sec" style="margin-bottom:0;">
+          <div class="rv-sec-hd"><div class="rv-sec-hd-ico">🌐</div><h3>Languages</h3><div class="rv-sec-hd-line"></div></div>
+          <table class="rv-skills-tbl">
+            <tr><td>English</td><td>Professional Proficiency</td></tr>
+            <tr><td>Hindi</td><td>Native</td></tr>
+          </table>
+        </div>
+        <div class="rv-sec" style="margin-bottom:0;">
+          <div class="rv-sec-hd"><div class="rv-sec-hd-ico">🎨</div><h3>Hobbies &amp; Interests</h3><div class="rv-sec-hd-line"></div></div>
+          <p style="font-size:12px;color:#475569;">Reading &nbsp;·&nbsp; Music &nbsp;·&nbsp; Drawing</p>
+        </div>
+      </div>
+
+      <!-- PAGE FOOTER -->
+      <div class="rv-footer">
+        <span>Komal Shah · komalshah7696@gmail.com · +91 9509647696</span>
+        <span>github.com/komal08540</span>
+      </div>
+
+    </div><!-- .rv -->
+    </div><!-- .resume-page-wrap -->
+  </div><!-- .resume-viewer-wrap -->
+</div>
+</div><!-- #resume-section -->
+</div>
+
+<script>
+// ── CURSOR ──
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+
+// ── CANVAS PARTICLES ──
+const cv=document.getElementById('bg-canvas');
+const ctx=cv.getContext('2d');
+let W,H;
+function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+
+const stars=Array.from({length:200},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,o:Math.random()*.7+.1,s:Math.random()*.15+.02}));
+const pts=Array.from({length:40},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}));
+
+function drawCanvas(){
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s=>{
+    s.x-=s.s;if(s.x<0)s.x=W;
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(148,163,184,${s.o})`;ctx.fill();
+  });
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);
+    ctx.fillStyle='rgba(96,165,250,.35)';ctx.fill();
+  });
+  for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<130){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(59,130,246,${.15*(1-d/130)})`;ctx.lineWidth=.6;ctx.stroke();}
+  }
+  // Nebula
+  [[W*.15,H*.3,'rgba(59,130,246,.04)'],[W*.85,H*.65,'rgba(139,92,246,.03)'],[W*.5,H*.9,'rgba(59,130,246,.03)']].forEach(([x,y,c])=>{
+    const g=ctx.createRadialGradient(x,y,0,x,y,280);g.addColorStop(0,c);g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  });
+  requestAnimationFrame(drawCanvas);
+}
+drawCanvas();
+
+// ── MOUSE PARALLAX ON PROJ CARDS ──
+document.querySelectorAll('.proj-item').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width*100;
+    const y=(e.clientY-r.top)/r.height*100;
+    el.style.setProperty('--mx',x+'%');
+    el.style.setProperty('--my',y+'%');
+    const rx2=(e.clientY-r.top-r.height/2)/r.height*5;
+    const ry2=(e.clientX-r.left-r.width/2)/r.width*5;
+    el.style.transform=`perspective(900px) rotateX(${-rx2}deg) rotateY(${ry2}deg) translateY(-3px)`;
+  });
+  el.addEventListener('mouseleave',()=>{el.style.transform='';});
+});
+document.querySelectorAll('.svc-card,.trust-card,.skill-group').forEach(el=>{
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    const x=(e.clientX-r.left-r.width/2)/r.width*8;
+    const y=(e.clientY-r.top-r.height/2)/r.height*8;
+    el.style.transform=`perspective(700px) rotateY(${x}deg) rotateX(${-y}deg) translateY(-5px)`;
+    const g=el.querySelector('.svc-glow');
+    if(g){g.style.left=(e.clientX-el.getBoundingClientRect().left-100)+'px';g.style.top=(e.clientY-el.getBoundingClientRect().top-100)+'px';}
+  });
+  el.addEventListener('mouseleave',()=>{el.style.transform='';});
+});
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');}),{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+
+// ── COUNT UP ──
+const countObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;
+    const target=+el.dataset.count;
+    let cur2=0;
+    const step=target/40;
+    const t=setInterval(()=>{cur2=Math.min(cur2+step,target);el.textContent=Math.round(cur2)+(target===25?'%':'+');if(cur2>=target)clearInterval(t);},40);
+    countObs.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>countObs.observe(el));
+
+// ── TYPING EFFECT ──
+const words=['REST API Development','Full Stack Applications','AI/ML Integration','Cloud-Native Systems','Scalable Microservices'];
+let wi=0,ci=0,del=false;
+const typed=document.getElementById('typed');
+function typeLoop(){
+  const w=words[wi];
+  if(!del){typed.textContent=w.slice(0,++ci);if(ci===w.length){del=true;setTimeout(typeLoop,1600);return;}}
+  else{typed.textContent=w.slice(0,--ci);if(ci===0){del=false;wi=(wi+1)%words.length;}}
+  setTimeout(typeLoop,del?45:85);
+}
+typeLoop();
+
+// ── AI ASSISTANT ──
+const KOMAL_CONTEXT = `You are Komal Shah's personal AI assistant embedded in her portfolio website. Answer questions about Komal naturally and enthusiastically, as if you know her well. Keep answers concise (2-4 sentences max). Here is everything about Komal:
+
+Name: Komal Shah
+Role: Full Stack Developer
+Email: komalshah7696@gmail.com
+Phone: +91 9509647696
+GitHub: https://github.com/komal08540
+Location: Ajmer, India
+Availability: Actively looking for full-time roles
+
+Education: Bachelor of Computer Applications (BCA), Maharshi Dayanand Saraswati University, Ajmer, July 2023 – April 2025
+
+Experience: Software Engineering Intern at Tata Power Ajmer Distribution Limited (Oct 2024 – Dec 2024). She designed and deployed REST APIs and microservices, implemented secure authentication, optimized SQL queries reducing system latency by 25%, worked in agile sprints, used GitHub, and deployed to AWS with CI/CD pipelines.
+
+Skills: Python, Core Java, C, C#, JavaScript, HTML, CSS, ReactJS, Node.js, PHP, SQL, MySQL, MongoDB, AWS, Azure, Docker, Kubernetes, CI/CD, TensorFlow, Keras, Pandas, NumPy, Matplotlib, OpenCV, NLP, Data Structures, Algorithms, OOP, System Design, Microservices, GitHub
+
+Projects:
+1. Restaurant Management System – Full stack app (PHP, Python, MySQL, JS) for online ordering, secure payments, role-based auth, admin dashboard
+2. Image Classification System – CNN-based deep learning model (Python, TensorFlow, Keras, OpenCV) classifying food images, integrated with restaurant system
+3. Sentiment Analysis Tool – NLP pipeline (Python, Pandas, Matplotlib) classifying customer reviews positive/negative/neutral with dashboard visualization
+4. Food Ordering Website – Responsive ReactJS frontend with great UI/UX
+
+Hobbies: Reading, Music, Drawing
+Languages: English (Professional), Hindi (Native)
+
+Always be positive, professional, and encouraging about Komal. If asked if she's available, say yes enthusiastically.`;
+
+async function callAI(userMsg) {
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-6',
+      max_tokens:1000,
+      system: KOMAL_CONTEXT,
+      messages:[{role:'user',content:userMsg}]
+    })
+  });
+  const data = await res.json();
+  return data.content?.[0]?.text || "I'm having trouble connecting right now. Please reach out to Komal directly at komalshah7696@gmail.com!";
+}
+
+function addMsg(text,who){
+  const msgs=document.getElementById('ai-msgs');
+  const div=document.createElement('div');
+  div.className=`ai-msg ${who}`;
+  div.innerHTML=text;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+async function sendMsg(){
+  const inp=document.getElementById('ai-input');
+  const q=inp.value.trim();
+  if(!q)return;
+  inp.value='';
+  addMsg(q,'user');
+  const typing=document.getElementById('ai-typing');
+  typing.classList.add('show');
+  document.getElementById('ai-msgs').scrollTop=9999;
+  try{
+    const reply=await callAI(q);
+    typing.classList.remove('show');
+    addMsg(reply,'bot');
+  }catch(e){
+    typing.classList.remove('show');
+    addMsg("I'm having a little trouble connecting. Please email Komal directly at <strong>komalshah7696@gmail.com</strong>!",'bot');
+  }
+}
+
+function askHint(el){
+  document.getElementById('ai-input').value=el.textContent;
+  sendMsg();
+}
+
+// ── PRINT RESUME ──
+function printResume(){
+  const page = document.getElementById('resume-page');
+  const win = window.open('','_blank','width=900,height=700');
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Komal Shah — Resume</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Inter',system-ui,sans-serif;background:#fff;padding:44px 52px;color:#1e293b;font-size:13px;line-height:1.6;}
+    body::before{content:'';position:fixed;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    @media print{body{padding:32px 40px;}@page{margin:0;}}
+    ${[...document.styleSheets].map(s=>{try{return [...s.cssRules].filter(r=>r.selectorText&&r.selectorText.startsWith('.rv')).map(r=>r.cssText).join('\\n')}catch(e){return ''}}).join('\\n')}
+  </style></head><body>${page.innerHTML}</body></html>`);
+  win.document.close();
+  setTimeout(()=>win.print(),400);
+}
+
+// ── RESUME DOWNLOAD ──
+function downloadResume(){
+  const resumeHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komal Shah — Resume</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',system-ui,sans-serif;background:#e8edf3;min-height:100vh;}
+  .viewer-bar{background:#2d3748;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:10px 24px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.3);}
+  .vb-left{display:flex;align-items:center;gap:12px;}
+  .vb-icon{width:32px;height:32px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+  .vb-name{font-weight:700;font-size:.92rem;color:#f1f5f9;}
+  .vb-meta{font-size:.74rem;color:#94a3b8;}
+  .vb-actions{display:flex;gap:10px;}
+  .vb-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:7px;font-size:.78rem;font-weight:600;cursor:pointer;border:none;transition:.2s;}
+  .vb-btn-print{background:#3b82f6;color:#fff;}
+  .vb-btn-print:hover{background:#2563eb;}
+  .viewer-wrap{padding:36px 24px 56px;display:flex;justify-content:center;}
+  .page{background:#fff;width:794px;min-height:1050px;padding:52px 56px 48px;box-shadow:0 8px 40px rgba(0,0,0,.18);border-radius:3px;position:relative;font-size:13px;line-height:1.6;color:#1e293b;}
+  .page::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);}
+  .r-hd{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:1.5px solid #e2e8f0;margin-bottom:22px;}
+  .r-name{font-size:26px;font-weight:800;letter-spacing:-.03em;color:#0f172a;}
+  .r-ct{display:flex;flex-direction:column;gap:4px;align-items:flex-end;}
+  .r-ct a,.r-ct span{font-size:11.5px;color:#475569;text-decoration:none;}
+  .r-ct a:hover{color:#3b82f6;}
+  .sec{margin-bottom:18px;}
+  .sec-hd{display:flex;align-items:center;gap:8px;margin-bottom:11px;}
+  .sec-hd h3{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:#3b82f6;white-space:nowrap;}
+  .sec-ico{width:17px;height:17px;background:#eff6ff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;}
+  .sec-ln{flex:1;height:1px;background:#e2e8f0;}
+  .summary{font-size:12.5px;color:#475569;line-height:1.75;}
+  .summary strong{color:#1e293b;}
+  .edu-row{display:flex;justify-content:space-between;align-items:baseline;}
+  .edu-deg{font-weight:700;font-size:13px;color:#0f172a;}
+  .edu-date{font-size:11px;color:#94a3b8;}
+  .edu-school{font-size:11.5px;color:#475569;margin-top:2px;}
+  .int-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px;}
+  .int-role{font-weight:700;font-size:13px;color:#0f172a;}
+  .int-badge{background:#eff6ff;border:1px solid #bfdbfe;border-radius:5px;padding:2px 9px;font-size:10.5px;color:#2563eb;font-weight:600;}
+  .int-co{font-size:11.5px;color:#3b82f6;font-weight:600;margin-bottom:4px;}
+  .int-hls{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 8px;}
+  .int-hl{display:inline-flex;align-items:center;gap:4px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:4px;padding:2px 8px;font-size:10px;color:#15803d;font-weight:600;}
+  ul.blist{padding-left:0;list-style:none;}
+  ul.blist li{font-size:12px;color:#475569;margin-bottom:4px;position:relative;padding-left:14px;}
+  ul.blist li::before{content:'▸';position:absolute;left:0;color:#3b82f6;font-size:9px;top:2px;}
+  ul.blist li strong{color:#1e293b;}
+  .proj{margin-bottom:10px;padding:11px 13px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;border-left:3px solid #3b82f6;}
+  .proj-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px;}
+  .proj-name{font-weight:700;font-size:12.5px;color:#0f172a;}
+  .proj-tech{font-size:10px;color:#94a3b8;font-style:italic;}
+  ul.plist{padding-left:0;list-style:none;}
+  ul.plist li{font-size:11.5px;color:#475569;margin-bottom:2px;position:relative;padding-left:12px;}
+  ul.plist li::before{content:'•';position:absolute;left:0;color:#6366f1;}
+  table.stbl{width:100%;border-collapse:collapse;}
+  table.stbl td{padding:4px 0;vertical-align:top;font-size:12px;border-bottom:1px solid #f1f5f9;}
+  table.stbl tr:last-child td{border-bottom:none;}
+  table.stbl td:first-child{width:165px;font-weight:700;color:#374151;font-size:11.5px;padding-right:12px;}
+  table.stbl td:last-child{color:#475569;}
+  .brow{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:4px;}
+  .pg-foot{padding-top:12px;border-top:1px solid #f1f5f9;display:flex;justify-content:space-between;margin-top:20px;}
+  .pg-foot span{font-size:10px;color:#cbd5e1;}
+  @media print{body{background:#fff!important;}.viewer-bar{display:none!important;}.viewer-wrap{padding:0!important;}.page{box-shadow:none!important;width:100%!important;min-height:auto!important;padding:32px 40px 40px!important;}body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+  @media(max-width:860px){.page{width:100%;padding:28px 24px;}.viewer-wrap{padding:16px 8px 40px;}}
+</style>
+</head>
+<body>
+<div class="viewer-bar">
+  <div class="vb-left">
+    <div class="vb-icon">📄</div>
+    <div><div class="vb-name">Komal Shah — Resume</div><div class="vb-meta">Software Engineer · Full Stack Developer · 1 page</div></div>
+  </div>
+  <div class="vb-actions">
+    <button class="vb-btn vb-btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+</div>
+<div class="viewer-wrap"><div class="page">
+
+  <div class="r-hd">
+    <div><div class="r-name">Komal Shah</div></div>
+    <div class="r-ct">
+      <a href="tel:+919509647696">📞 +91 9509647696</a>
+      <a href="mailto:komalshah7696@gmail.com">✉️ komalshah7696@gmail.com</a>
+      <a href="https://linkedin.com/in/komal-shah" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/komal08540" target="_blank">🐙 GitHub</a>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-ico">👤</div><h3>Professional Summary</h3><div class="sec-ln"></div></div>
+    <p class="summary">Software Engineer skilled in <strong>Java, Python, Node.js,</strong> and <strong>REST API development</strong> with experience in building scalable applications using system design principles, microservices architecture, and cloud platforms such as <strong>AWS</strong> and <strong>Azure</strong>. Strong in data structures, algorithms, AI/ML integration, and full-stack development within agile environments.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-ico">🎓</div><h3>Education</h3><div class="sec-ln"></div></div>
+    <div class="edu-row">
+      <div><div class="edu-deg">Bachelor of Computer Applications (BCA)</div><div class="edu-school">Maharshi Dayanand Saraswati University, Ajmer</div></div>
+      <div class="edu-date">July 2023 – April 2025</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-ico">💼</div><h3>Internship Experience</h3><div class="sec-ln"></div></div>
+    <div class="int-hd"><div class="int-role">Software Engineering Intern – Full Stack Development</div><div class="int-badge">Oct 2024 – Dec 2024</div></div>
+    <div class="int-co">Tata Power Ajmer Distribution Limited – Ajmer, India</div>
+    <div class="int-hls">
+      <span class="int-hl">✅ 25% Latency Reduced</span>
+      <span class="int-hl">☁️ AWS &amp; CI/CD</span>
+      <span class="int-hl">🔐 Secure Auth</span>
+      <span class="int-hl">⚡ Agile Sprints</span>
+    </div>
+    <ul class="blist">
+      <li>Designed and deployed <strong>REST APIs and microservices</strong> to streamline internal workflows.</li>
+      <li>Implemented <strong>secure authentication mechanisms</strong> and optimized SQL queries, reducing system latency by <strong>25%</strong>.</li>
+      <li>Collaborated in <strong>agile development sprints</strong>, participating in code reviews and version control using GitHub.</li>
+      <li>Gained hands-on exposure to <strong>cloud deployment using AWS</strong> and CI/CD pipelines.</li>
+    </ul>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-ico">🚀</div><h3>Projects</h3><div class="sec-ln"></div></div>
+    <div class="proj"><div class="proj-top"><div class="proj-name">Sentiment Analysis Tool</div><div class="proj-tech">Python · Pandas · Matplotlib · NLP</div></div><ul class="plist"><li>Developed a sentiment analysis model to classify customer reviews as positive, negative, or neutral.</li><li>Visualized sentiment trends using dashboards for business insights.</li><li>Enabled real-time analysis of customer feedback for improved decision-making.</li></ul></div>
+    <div class="proj"><div class="proj-top"><div class="proj-name">Image Classification System</div><div class="proj-tech">Python · TensorFlow/Keras · OpenCV</div></div><ul class="plist"><li>Built a deep learning-based image classification model to categorize food images.</li><li>Achieved high classification accuracy using CNN architectures.</li><li>Integrated the model with a restaurant management system for automated menu tagging.</li></ul></div>
+    <div class="proj"><div class="proj-top"><div class="proj-name">Restaurant Management System</div><div class="proj-tech">PHP · Python · MySQL · JavaScript</div></div><ul class="plist"><li>Developed a scalable full-stack application supporting online food ordering and secure payments.</li><li>Implemented role-based authentication and admin dashboard functionality.</li><li>Applied modular design principles for maintainability and extensibility.</li></ul></div>
+    <div class="proj"><div class="proj-top"><div class="proj-name">Front-End Food Ordering Website</div><div class="proj-tech">ReactJS · HTML · CSS</div></div><ul class="plist"><li>Designed a responsive user interface with intuitive navigation.</li><li>Applied UI/UX best practices to enhance user experience across devices.</li></ul></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-ico">🛠️</div><h3>Technical Skills</h3><div class="sec-ln"></div></div>
+    <table class="stbl">
+      <tr><td>Programming Languages</td><td>Python, Core Java, C, C#, JavaScript</td></tr>
+      <tr><td>Web Development</td><td>HTML, CSS, ReactJS, Node.js</td></tr>
+      <tr><td>Databases</td><td>SQL, MongoDB</td></tr>
+      <tr><td>Cloud &amp; DevOps</td><td>AWS, Azure, CI/CD, Docker, Kubernetes</td></tr>
+      <tr><td>Libraries &amp; Frameworks</td><td>Pandas, NumPy, Matplotlib, TensorFlow, Keras, OpenCV</td></tr>
+      <tr><td>Core Computer Science</td><td>Data Structures, Algorithms, Object-Oriented Programming, System Design</td></tr>
+      <tr><td>Tools</td><td>GitHub, MS Excel, PowerPoint, Word</td></tr>
+    </table>
+  </div>
+
+  <div class="brow">
+    <div class="sec" style="margin-bottom:0;"><div class="sec-hd"><div class="sec-ico">🌐</div><h3>Languages</h3><div class="sec-ln"></div></div><table class="stbl"><tr><td>English</td><td>Professional Proficiency</td></tr><tr><td>Hindi</td><td>Native</td></tr></table></div>
+    <div class="sec" style="margin-bottom:0;"><div class="sec-hd"><div class="sec-ico">🎨</div><h3>Hobbies &amp; Interests</h3><div class="sec-ln"></div></div><p style="font-size:12px;color:#475569;">Reading &nbsp;·&nbsp; Music &nbsp;·&nbsp; Drawing</p></div>
+  </div>
+
+  <div class="pg-foot">
+    <span>Komal Shah · komalshah7696@gmail.com · +91 9509647696</span>
+    <span>github.com/komal08540</span>
+  </div>
+
+</div></div>
+<script>window.onload=function(){setTimeout(function(){window.print();},500);};<\/script>
+</body></html>`;
+
+  const blob = new Blob([resumeHTML], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Komal_Shah_Resume.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+</script>
+</body>
+</html>
